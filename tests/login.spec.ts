@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('LotusLMS Login Tests', () => {
+test.describe('Kiểm thử chức năng đăng nhập LotusLMS', () => {
 
   test.beforeEach(async ({ page }) => {
     // Truy cập trực tiếp vào trang đăng nhập
     await page.goto('https://test-beta.lotuslms.com/user/login');
   });
 
-  test('should login successfully with valid credentials (Happy case)', async ({ page }) => {
+  test('đăng nhập thành công với tài khoản hợp lệ (Happy case)', async ({ page }) => {
     // TODO: Thay thế bằng tài khoản hợp lệ của bạn
     const validUsername = 'testuser';
     const validPassword = 'TestPassword123!';
@@ -26,7 +26,21 @@ test.describe('LotusLMS Login Tests', () => {
     // await expect(page).toHaveURL(/.*dashboard/); 
   });
 
-  test('should show error with invalid credentials', async ({ page }) => {
+  test('đăng nhập thành công với tài khoản alpha/1', async ({ page }) => {
+    // 1. Điền Tên đăng nhập
+    await page.getByPlaceholder('Enter your login name').fill('alpha');
+    
+    // 2. Điền Mật khẩu
+    await page.getByPlaceholder('Enter your password').fill('1');
+    
+    // 3. Nhấn nút Đăng nhập
+    await page.getByRole('button', { name: 'Login' }).click();
+
+    // 4. Kiểm tra sau khi đăng nhập thành công
+    // await expect(page).toHaveURL(/.*dashboard/); 
+  });
+
+  test('hiển thị lỗi khi sai thông tin đăng nhập', async ({ page }) => {
     // Điền sai Tên đăng nhập và Mật khẩu
     await page.getByPlaceholder('Enter your login name').fill('invalidUser123');
     await page.getByPlaceholder('Enter your password').fill('wrongPassword');
@@ -36,7 +50,7 @@ test.describe('LotusLMS Login Tests', () => {
     // VD: await expect(page.getByText('Tài khoản hoặc mật khẩu không chính xác')).toBeVisible();
   });
 
-  test('should validate empty fields', async ({ page }) => {
+  test('cảnh báo khi bỏ trống trường nhập liệu', async ({ page }) => {
     // Không nhập gì và ấn click
     await page.getByRole('button', { name: 'Login' }).click();
 
