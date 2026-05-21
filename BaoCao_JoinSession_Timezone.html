@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo Join Session Across Timezones — LotusLMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0f172a;--bg2:#1e293b;--bg3:#263548;--border:#334155;
+      --text:#f1f5f9;--text2:#94a3b8;--muted:#64748b;
+      --green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--blue:#3b82f6;--purple:#a855f7;--cyan:#06b6d4;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+    .header{background:linear-gradient(135deg,#0ea5e9 0%,#6366f1 50%,#a855f7 100%);padding:40px 32px;text-align:center;}
+    .header h1{font-size:2rem;font-weight:800;}
+    .header p{opacity:.85;margin-top:6px;font-size:.9rem;}
+    .header .meta{opacity:.6;font-size:.8rem;margin-top:4px;}
+    .container{max-width:1300px;margin:0 auto;padding:28px 20px;}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px;}
+    .card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;transition:transform .2s;}
+    .card:hover{transform:translateY(-2px);}
+    .card .num{font-size:2.2rem;font-weight:800;line-height:1;}
+    .card .lbl{font-size:.72rem;color:var(--text2);margin-top:4px;text-transform:uppercase;letter-spacing:.5px;}
+    .card.g .num{color:var(--green);} .card.r .num{color:var(--red);}
+    .card.y .num{color:var(--yellow);} .card.b .num{color:var(--blue);} .card.p .num{color:var(--purple);}
+    .section{margin-bottom:28px;}
+    .stitle{font-size:1.15rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+    .alert{border-radius:10px;padding:18px 20px;margin-bottom:16px;border-left:4px solid;}
+    .alert.pass{background:rgba(34,197,94,.08);border-color:var(--green);}
+    .alert.bug{background:rgba(239,68,68,.08);border-color:var(--red);}
+    .alert.warn{background:rgba(245,158,11,.08);border-color:var(--yellow);}
+    .alert.info{background:rgba(59,130,246,.08);border-color:var(--blue);}
+    .alert h3{margin-bottom:6px;font-size:.95rem;}
+    .alert p,.alert li{color:var(--text2);font-size:.85rem;margin:2px 0;}
+    .alert ul{padding-left:18px;}
+    table{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg2);border-radius:10px;overflow:hidden;border:1px solid var(--border);font-size:.82rem;}
+    th{background:var(--bg);border-bottom:2px solid var(--border);padding:10px 12px;text-align:left;font-weight:600;color:var(--text2);font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;}
+    td{padding:9px 12px;border-bottom:1px solid var(--border);}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--bg3);}
+    .badge{display:inline-block;padding:2px 8px;border-radius:16px;font-size:.68rem;font-weight:600;letter-spacing:.3px;}
+    .badge-pass{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.3);}
+    .badge-fail{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.3);}
+    .badge-warn{background:rgba(245,158,11,.12);color:var(--yellow);border:1px solid rgba(245,158,11,.3);}
+    .badge-info{background:rgba(59,130,246,.12);color:var(--blue);border:1px solid rgba(59,130,246,.3);}
+    .hl{color:var(--cyan);font-weight:600;}
+    .bug-text{color:var(--red);font-weight:600;}
+    .ok-text{color:var(--green);font-weight:600;}
+    .gr{color:var(--muted);}
+    .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+    .compare-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;}
+    .compare-box h4{font-size:.85rem;margin-bottom:8px;}
+    .compare-box .row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(51,65,85,.5);font-size:.82rem;}
+    .compare-box .row:last-child{border-bottom:none;}
+    .compare-box .label{color:var(--text2);}
+    .footer{text-align:center;padding:28px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:32px;}
+    @media(max-width:768px){.compare-grid{grid-template-columns:1fr;}.cards{grid-template-columns:repeat(3,1fr);}}
+    .session-tag{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:600;font-size:.75rem;margin-bottom:8px;}
+    .tag-buoi1{background:rgba(59,130,246,.15);color:var(--blue);border:1px solid rgba(59,130,246,.3);}
+    .tag-buoi3{background:rgba(168,85,247,.15);color:var(--purple);border:1px solid rgba(168,85,247,.3);}
+  </style>
+</head>
+<body>
+<div class="header">
+  <h1>🔗 Báo Cáo Join Session Across Timezones</h1>
+  <p>Kiểm thử hiển thị session & nút Join trên LotusLMS với 15 timezone khác nhau</p>
+  <div class="meta">15/04/2026 09:25~11:58 (GMT+7) · TK: 030098011577 · Khóa: "Khóa test timezone" · Playwright Automation</div>
+</div>
+<div class="container">
+
+  <!-- Summary Cards -->
+  <div class="cards">
+    <div class="card b"><div class="num">15</div><div class="lbl">Timezone Tested</div></div>
+    <div class="card g"><div class="num">15/15</div><div class="lbl">Thấy Session ✅</div></div>
+    <div class="card g"><div class="num">15/15</div><div class="lbl">Giờ Convert ✅</div></div>
+    <div class="card g"><div class="num">15/15</div><div class="lbl">Nút Join ✅</div></div>
+    <div class="card g"><div class="num">15/15</div><div class="lbl">Bấm Join ✅</div></div>
+    <div class="card y"><div class="num">1</div><div class="lbl">Bug UI (Date)</div></div>
+  </div>
+
+  <!-- Major Findings -->
+  <div class="section">
+    <div class="stitle">📌 Kết Luận Chính</div>
+    <div class="alert pass">
+      <h3>✅ TẤT CẢ 15 timezone đều THẤY session, THẤY nút Join, và BẤM được</h3>
+      <p>Đã kiểm thử trên 2 buổi (Buổi test timezone + buổi 3). Khi session đang ONGOING, học viên ở bất kỳ timezone nào cũng nhìn thấy nút "Open zoom app" và bấm vào được.</p>
+    </div>
+    <div class="alert pass">
+      <h3>✅ Giờ session convert ĐÚNG 100% — kể cả offset nửa giờ và 45 phút</h3>
+      <p>VN 12:00 → India 10:30 ✅ | Nepal 10:45 ✅ | Iran 08:30 ✅ | Newfoundland 02:30 ✅</p>
+    </div>
+    <div class="alert warn">
+      <h3>⚠️ BUG UI: Ngày trên Session Detail không convert theo timezone</h3>
+      <p>Tất cả timezone đều hiện cùng date "15/04/2026" — dù Hawaii/LA đang ở ngày 14/04 local. Giờ convert đúng nhưng ngày không convert.</p>
+    </div>
+    <div class="alert info">
+      <h3>ℹ️ Giới hạn: Playwright timezone emulation chỉ test client-side</h3>
+      <p>Test chính xác 100% cho hiển thị UI (JavaScript Date()). Không test được server-side filtering hay IP geolocation.</p>
+    </div>
+  </div>
+
+  <!-- TEST 1: Buổi test timezone (10:00-11:00 VN) -->
+  <div class="section">
+    <div class="stitle"><span class="session-tag tag-buoi1">BUỔI TEST TIMEZONE</span> Session 57276458 — 10:00→11:00 VN (03:00→04:00 UTC)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Timezone</th><th>Local Time</th><th>Session Date</th><th>Session Time</th><th>Status</th><th>Nút Join</th><th>Bấm Join</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>🇻🇳 <strong>VN (+7)</strong></td><td>09:47 15/04</td><td>15/04/2026</td><td class="ok-text">10:00→11:00</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>2</td><td>🇺🇸 NY (-4)</td><td>22:48 14/04</td><td class="bug-text">15/04 ⚠️</td><td class="ok-text">23:00→00:00</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>3</td><td>🇮🇳 Ấn Độ (+5:30)</td><td>08:18 15/04</td><td>15/04/2026</td><td class="hl">08:30→09:30</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>4</td><td>🌴 Hawaii (-10)</td><td>16:48 14/04</td><td class="bug-text">15/04 ⚠️</td><td class="ok-text">17:00→18:00</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>5</td><td>🇳🇿 NZ (+12)</td><td>14:48 15/04</td><td>15/04/2026</td><td class="ok-text">15:00→16:00</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>6</td><td>🇳🇵 Nepal (+5:45)</td><td>08:33 15/04</td><td>15/04/2026</td><td class="hl">08:45→09:45</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TEST 2: Buổi 3 (12:00-14:46 VN) -->
+  <div class="section">
+    <div class="stitle"><span class="session-tag tag-buoi3">BUỔI 3</span> Session 57276467 — 12:00→14:46 VN (05:00→07:46 UTC)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Timezone</th><th>Local Time</th><th>Session Date</th><th>Session Time</th><th>Status</th><th>Nút Join</th><th>Bấm Join</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>🌐 UTC±0</td><td>04:45 15/04</td><td>15/04/2026</td><td class="ok-text">05:00→07:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>2</td><td>🇻🇳 <strong>VN (+7)</strong></td><td>11:45 15/04</td><td>15/04/2026</td><td class="ok-text">12:00→14:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>3</td><td>🇯🇵 Japan (+9)</td><td>13:45 15/04</td><td>15/04/2026</td><td class="ok-text">14:00→16:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có *</td><td class="ok-text">✅ OK *</td></tr>
+        <tr><td>4</td><td>🇺🇸 NY (-4)</td><td>00:45 15/04</td><td class="bug-text">15/04 ⚠️</td><td class="ok-text">01:00→03:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>5</td><td>🇺🇸 LA (-7)</td><td>21:45 14/04</td><td class="bug-text">15/04 ⚠️</td><td class="ok-text">22:00→00:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>6</td><td>🌴 Hawaii (-10)</td><td>18:45 14/04</td><td class="bug-text">15/04 ⚠️</td><td class="ok-text">19:00→21:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>7</td><td>🇬🇧 London (+1)</td><td>05:45 15/04</td><td>15/04/2026</td><td class="ok-text">06:00→08:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>8</td><td>🇦🇺 Sydney (+10)</td><td>14:46 15/04</td><td>15/04/2026</td><td class="ok-text">15:00→17:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>9</td><td>🇧🇷 Brazil (-3)</td><td>01:46 15/04</td><td>15/04/2026</td><td class="ok-text">02:00→04:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>10</td><td>🇮🇳 India (+5:30)</td><td>10:16 15/04</td><td>15/04/2026</td><td class="hl">10:30→13:16</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>11</td><td>🇮🇷 Iran (+3:30)</td><td>08:16 15/04</td><td>15/04/2026</td><td class="hl">08:30→11:16</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>12</td><td>🇨🇦 Newfoundland (-2:30)</td><td>02:16 15/04</td><td>15/04/2026</td><td class="hl">02:30→05:16</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>13</td><td>🇳🇵 Nepal (+5:45)</td><td>10:31 15/04</td><td>15/04/2026</td><td class="hl">10:45→13:31</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>14</td><td>🇳🇿 NZ (+12)</td><td>16:46 15/04</td><td>15/04/2026</td><td class="ok-text">17:00→19:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+        <tr><td>15</td><td>🇼🇸 Samoa (+13)</td><td>17:46 15/04</td><td>15/04/2026</td><td class="ok-text">18:00→20:46</td><td><span class="badge badge-pass">ONGOING</span></td><td class="ok-text">✅ Có</td><td class="ok-text">✅ OK</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted);font-size:.75rem;margin-top:6px;">* Japan ban đầu false negative do page load timing. Investigation xác nhận nút có và bấm được.</p>
+  </div>
+
+  <!-- Dashboard vs Session Detail -->
+  <div class="section">
+    <div class="stitle">⚡ So Sánh Dashboard vs Session Detail Page</div>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <h4>📊 Dashboard "Upcoming session items"</h4>
+        <div class="row"><span class="label">Session Time</span><span class="ok-text">✅ Convert đúng</span></div>
+        <div class="row"><span class="label">Session Day</span><span class="ok-text">✅ Convert đúng</span></div>
+        <div class="row"><span class="label">Countdown</span><span class="ok-text">✅ Nhất quán</span></div>
+        <div class="row"><span class="label">Nút Join session</span><span class="ok-text">✅ Hiện khi ongoing</span></div>
+        <div class="row" style="margin-top:8px;border-top:2px solid var(--green)"><span><strong>Đánh giá</strong></span><span class="ok-text">ALL PASS ✅</span></div>
+      </div>
+      <div class="compare-box">
+        <h4>📄 Session Detail Page</h4>
+        <div class="row"><span class="label">Session Time</span><span class="ok-text">✅ Convert đúng</span></div>
+        <div class="row"><span class="label">Session Date</span><span class="bug-text">❌ Không convert</span></div>
+        <div class="row"><span class="label">Countdown</span><span class="ok-text">✅ Nhất quán</span></div>
+        <div class="row"><span class="label">Nút Join (Zoom)</span><span class="ok-text">✅ Hiện khi ongoing</span></div>
+        <div class="row" style="margin-top:8px;border-top:2px solid var(--yellow)"><span><strong>Đánh giá</strong></span><span class="bug-text">1 BUG date ⚠️</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bug Detail -->
+  <div class="section">
+    <div class="stitle">🐛 Bug Report — Session Date Không Convert</div>
+    <table>
+      <thead><tr><th>Mục</th><th>Chi tiết</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bug ID</strong></td><td>BUG-TZ-001</td></tr>
+        <tr><td><strong>Severity</strong></td><td><span class="badge badge-warn">MEDIUM</span> — không block chức năng join, nhưng gây nhầm lẫn</td></tr>
+        <tr><td><strong>Trang</strong></td><td>Session Detail (/student/session/{id})</td></tr>
+        <tr><td><strong>Mô tả</strong></td><td>Session time (giờ) được convert đúng theo browser timezone, nhưng session date (ngày) <strong>luôn giữ nguyên giá trị server</strong> (15/04). Dẫn đến ngày và giờ mâu thuẫn ở timezone có offset âm lớn.</td></tr>
+        <tr><td><strong>Ví dụ</strong></td><td>
+          Học viên ở Hawaii (local: 18:45 ngày <span class="bug-text">14</span>/04) thấy:<br>
+          <code>"Wednesday, <span class="bug-text">15</span>/04/2026, <span class="ok-text">19:00</span> → 21:46"</code><br>
+          → Giờ 19:00 đúng cho Hawaii, nhưng ngày vẫn hiện 15/04 (ngày server VN)
+        </td></tr>
+        <tr><td><strong>Ảnh hưởng</strong></td><td>Các timezone offset âm: NY (-4), LA (-7), Hawaii (-10), Brazil (-3), Newfoundland (-2:30). Khi session UTC time rơi vào sáng sớm → date đổi ngày mà web không cập nhật.</td></tr>
+        <tr><td><strong>So sánh</strong></td><td>Dashboard "Upcoming session" hiện date <span class="ok-text">ĐÚNG</span> → chỉ session detail page bị sai.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- API Investigation -->
+  <div class="section">
+    <div class="stitle">🔍 API Server Investigation</div>
+    <table>
+      <thead><tr><th>API Endpoint</th><th>VN</th><th>NY</th><th>Hawaii</th><th>NZ</th><th>Kết luận</th></tr></thead>
+      <tbody>
+        <tr><td><code>/session/student-sessions</code></td><td>4877 B</td><td>4877 B</td><td>4877 B</td><td>4877 B</td><td><span class="badge badge-info">CÙNG DATA</span></td></tr>
+        <tr><td><code>/session/search</code></td><td>4884 B</td><td>4884 B</td><td>4884 B</td><td>4884 B</td><td><span class="badge badge-info">CÙNG DATA</span></td></tr>
+        <tr><td><code>/course/api/my-courses</code></td><td>8186 B</td><td>8186 B</td><td>8186 B</td><td>8186 B</td><td><span class="badge badge-info">CÙNG DATA</span></td></tr>
+      </tbody>
+    </table>
+    <div class="alert info" style="margin-top:12px">
+      <h3>📡 Server không phân biệt timezone client</h3>
+      <ul>
+        <li>API trả về cùng data bất kể timezone → timezone conversion 100% ở <strong>client-side JavaScript</strong></li>
+        <li>Server gửi UTC timestamp, browser dùng <code>new Date()</code> để render local time</li>
+        <li>Nếu học viên thật không thấy session → nguyên nhân là <strong>enrollment/quyền</strong>, không phải timezone</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Testing Limitations -->
+  <div class="section">
+    <div class="stitle">⚠️ Giới Hạn Của Phương Pháp Test</div>
+    <table>
+      <thead><tr><th>Thành phần</th><th>Chính xác?</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td>JavaScript Date(), toLocaleString()</td><td><span class="badge badge-pass">✅ 100%</span></td><td>Playwright emulation giống hệt máy thật ở timezone đó</td></tr>
+        <tr><td>Hiển thị giờ session trên UI</td><td><span class="badge badge-pass">✅ 100%</span></td><td>LMS dùng JS Date() để render → kết quả chính xác</td></tr>
+        <tr><td>Countdown timer & nút Join</td><td><span class="badge badge-pass">✅ 100%</span></td><td>Timer dựa trên UTC ± client offset → đồng bộ cả 15 TZ</td></tr>
+        <tr><td>Bấm nút "Open zoom app"</td><td><span class="badge badge-pass">✅ Click OK</span></td><td>Nút clickable, gọi deeplink <code>zoommtg://</code> thành công</td></tr>
+        <tr><td>Mở app Zoom thực tế</td><td><span class="badge badge-fail">❌ Không</span></td><td>Playwright chỉ control browser, không control native app</td></tr>
+        <tr><td>Server-side IP/location filter</td><td><span class="badge badge-fail">❌ Không</span></td><td>IP vẫn là VN. Cần VPN thật để test server-side logic</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="section">
+    <div class="stitle">💡 Đề Xuất</div>
+    <div class="alert info">
+      <h3>1. Fix BUG-TZ-001: Ngày trên session detail page</h3>
+      <p>Cần đồng bộ: nếu giờ đã convert theo browser TZ → ngày cũng phải convert. Hoặc hiển thị rõ timezone label (ví dụ "15/04/2026 12:00 GMT+7").</p>
+    </div>
+    <div class="alert info">
+      <h3>2. Kiểm tra enrollment cho học viên báo lỗi</h3>
+      <p>Vì API trả cùng data cho mọi TZ → nếu học viên không thấy session, kiểm tra: (1) đã enroll chưa, (2) kế hoạch đào tạo có status "executed" không, (3) họ nhìn đúng trang chưa.</p>
+    </div>
+    <div class="alert info">
+      <h3>3. Thêm timezone indicator trên UI</h3>
+      <p>Hiển thị "12:00 (GMT+7)" hoặc "12:00 (giờ Việt Nam)" thay vì chỉ "12:00" để tránh nhầm lẫn cho học viên quốc tế.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Báo cáo tự động · LotusLMS Timezone Testing · Playwright + TypeScript · 15/04/2026</p>
+    <p>Tests: <code>timezone_schedule.spec.ts</code> · <code>explore_session.spec.ts</code> · <code>explore_15tz_join.spec.ts</code></p>
+    <p>© 2026 QA Automation</p>
+  </div>
+</div>
+</body>
+</html>

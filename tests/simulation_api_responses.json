@@ -1,0 +1,25 @@
+[
+  {
+    "url": "https://test-staging-api.lotuslms.com/practice/api/check-answer",
+    "status": 200,
+    "body": {
+      "success": true,
+      "result": {
+        "correct": 1,
+        "score": 0.6,
+        "is_review": 0,
+        "answer_data": {
+          "mark_video_answer_interval_start_time": 9.718,
+          "mark_video_answer_interval_end_time": 12.381,
+          "feedback_true": "<p><img width='100%' src='https://static-cloud.lotuslms.com/gplx/mophong/goiy/80.jpg'></p><video class='ql-custom-simple-video' src='https://static-cloud.lotuslms.com/gplx/mophong/videohuongdan/80.mp4' controls=true' width='100%'></video><p><br></p>",
+          "feedback_false": "<p><img width='100%' src='https://static-cloud.lotuslms.com/gplx/mophong/goiy/80.jpg'></p><video class='ql-custom-simple-video' src='https://static-cloud.lotuslms.com/gplx/mophong/videohuongdan/80.mp4' controls='true' width='100%'></video><p><br></p>"
+        }
+      },
+      "ts": "",
+      "server_ts": 1778922899,
+      "request_id": "b094d5ef4c8f4982057c0e17d9d0c35a.1778922899",
+      "server_ip": "10.0.15.9",
+      "translate": 1
+    }
+  }
+]

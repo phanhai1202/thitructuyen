@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Giao diện Thanh toán Cao cấp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-gray: #f8fafc;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --rose: #e11d48;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #cbd5e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .modal {
+            background: white;
+            width: 900px;
+            max-width: 95%;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--text-main);
+            font-size: 1.5rem;
+        }
+
+        .modal-header p {
+            margin: 8px 0 0;
+            color: var(--text-sub);
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            padding: 32px;
+            gap: 24px;
+            background-color: var(--bg-gray);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .label { color: var(--text-sub); }
+        .value { color: var(--text-main); font-weight: 500; }
+
+        .price-summary {
+            border-top: 2px dashed var(--border);
+            margin-top: 15px;
+            padding-top: 15px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .total-value { color: var(--rose); }
+
+        .payment-tabs {
+            display: flex;
+            background: var(--bg-gray);
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            background execution: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            color: var(--primary);
+        }
+
+        .vnpay-box {
+            border: 1px solid #bae6fd;
+            background-color: #f0f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #0369a1;
+            margin-bottom: 20px;
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-pay:hover { background-color: var(--primary-hover); }
+        .btn-pay:disabled { background-color: #cbd5e1; cursor: not-allowed; }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Mua lượt luyện cuộc thi Luyện thi</h2>
+            <p>Bạn đang thanh toán cho <strong style="color: var(--primary)">Luyện thi 5 lần</strong></p>
+        </div>
+        <div class="modal-body">
+            <div class="left-col">
+                <div class="card">
+                    <h3>Thông tin thí sinh</h3>
+                    <div class="info-row">
+                        <span class="label">Người dùng:</span>
+                        <span class="value">haikhoai6</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Số điện thoại:</span>
+                        <span class="value">+84359671853</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span class="value">phanhai1202@gmail.com</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Hóa đơn</h3>
+                    <div class="info-row">
+                        <span class="label">Đơn giá:</span>
+                        <span class="value">30.000 đ / 5 lượt</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Số lượng:</span>
+                        <span class="value">1 bộ</span>
+                    </div>
+                    <div class="price-summary">
+                        <div class="total-row">
+                            <span>Tổng thanh toán</span>
+                            <span class="total-value">30.000 đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-col">
+                <div class="card">
+                    <h3>Cổng thanh toán</h3>
+                    <div class="payment-tabs">
+                        <button class="tab active">VNPay</button>
+                        <button class="tab">Chuyển khoản</button>
+                    </div>
+                    <div class="vnpay-box">
+                        <strong>Chính sách:</strong> Thanh toán xong hệ thống sẽ tự động cộng lượt. Giao dịch không hoàn tiền.
+                    </div>
+                    <div class="checkbox-container">
+                        <input type="checkbox" id="agree">
+                        <label for="agree">Tôi đã đọc và đồng ý với các điều khoản sử dụng và chính sách bảo mật.</label>
+                    </div>
+                    <button class="btn-pay" id="pay-btn" disabled>Thanh toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('agree').addEventListener('change', function(e) {
+            document.getElementById('pay-btn').disabled = !e.target.checked;
+        });
+    </script>
+</body>
+</html>

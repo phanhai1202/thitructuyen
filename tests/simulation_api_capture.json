@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://test-staging.lotuslms.com/0JfVVCXNULHyYv3VosWK9vrHoHNx8TgU6403x9y5mDavEEMxexa-o__2jJukiHuFtyAqjTANY7_5jDKCRAFuAE5jaf5aT_Fle4Bj0ZuV8zs",
+    "method": "POST",
+    "postData": "{\"DOMIdentifiers\":{\"rulesType\":2,\"url\":\"https://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html\",\"lang\":\"en\",\"ids\":[],\"classes\":[\"ti-control-pause\",\"btn-secondary\"]}}",
+    "headers": {
+      "gt": "application/json; charset=UTF-8",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "referer": "https://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html",
+      "accept-language": "en-US",
+      "sec-ch-ua": "\"Chromium\";v=\"147\", \"Not.A/Brand\";v=\"8\"",
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+      "content-type": "text/plain;charset=UTF-8"
+    }
+  },
+  {
+    "url": "https://test-staging.lotuslms.com/0JfVVCXNULHyYv3VosWK9vrHoHNx8TgU6403x9y5mDavEEMxexa-o__2jJukiHuFtyAqjTANY7_5jDKCRAFuAE5jaf5aT_Fle4Bj0ZuV8zs",
+    "method": "POST",
+    "postData": "{\"DOMIdentifiers\":{\"rulesType\":2,\"url\":\"https://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html\",\"lang\":\"en\",\"ids\":[],\"classes\":[\"media-audio-tracking-bar__mark\",\"media-audio-tracking-bar__mark--no-highlight\"]}}",
+    "headers": {
+      "gt": "application/json; charset=UTF-8",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "referer": "https://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html",
+      "accept-language": "en-US",
+      "sec-ch-ua": "\"Chromium\";v=\"147\", \"Not.A/Brand\";v=\"8\"",
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+      "content-type": "text/plain;charset=UTF-8"
+    }
+  },
+  {
+    "url": "https://test-staging-api.lotuslms.com/practice/api/check-answer",
+    "method": "POST",
+    "postData": "------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"take_id\"\r\n\r\n\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"question_id\"\r\n\r\n66bd8237226b849879023159\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"answer[0]\"\r\n\r\n11.114142\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"practice_session_id\"\r\n\r\n1b31169332cae165fd8d6cda90745dff\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"token\"\r\n\r\nb79161beff022ea57ec43151a7c43c27\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"submit\"\r\n\r\n1\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_ajax\"\r\n\r\n1\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_platform\"\r\n\r\n3\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_readmin\"\r\n\r\n1\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_is_wan\"\r\n\r\nfalse\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_ga_sessionToken\"\r\n\r\n\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_ga_browserToken\"\r\n\r\n\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_domain\"\r\n\r\nalpha\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_masked\"\r\n\r\n\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_web_url\"\r\n\r\nhttps://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_device_uuid\"\r\n\r\n1cff5ee2-fdfa-4e1c-aee9-cd850ceae403\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_session_id\"\r\n\r\n18e25cfe-7dd2-46da-bed6-748c12768bfd\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_use_internal_network\"\r\n\r\n0\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"allow_cache_api_cdn\"\r\n\r\n1\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_token\"\r\n\r\nc2a50_HoU6d\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_uiid\"\r\n\r\n1938247\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_uid\"\r\n\r\n6a03dce388fd8b95bc0f49eb\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"lang\"\r\n\r\nvn\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_user_agent\"\r\n\r\nMozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_ri\"\r\n\r\n3fb53f73e428ea0bfe2e409b28b4a0db\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sand_rit\"\r\n\r\nc6cf65799a7490164cd5461cf05b1f03:OA1mtZ1wUR359LfM8Ctm/vUkO9R/U4xOlqAEcqBHV7LZ5zjjjxaJKcWt14BG/8pf\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z\r\nContent-Disposition: form-data; name=\"_sig\"\r\n\r\nKSFO3KuiWuExyTitVdw2KhWGHIsndTTmWfQ1rj82ajqagVO/X8qqOugFfOzn97zofixfu5FUgJdp8YOOTWIt0WhmWoZCsK2Ya3fMiE7CNZ79bNUXawZFIS1bPslMTg6iYDwRq8l3ZNKF6JuvqRnWn7sfdM03v4FAHqiAufNcO00/gpZwLRjLqoD+wtCi/h19azMmYvIk2dIZNhB6Ulhg3Hiv4C2KEE3KBLH7Z52q6JyPI+OoBq4pa6tKeDLbbBb4/1xMPcN8REKP5/esk8BqVV5Kis9wvhf/UpZKR5XD6eWl50FxAgc1Rng7hK/ptQpUzclHiasEMFSSW8IXSrz/fwyGRVfk+OIxXoRi2f8ig3IhZYY81dTvuOzWzgslQywwvVON/UaKm7SYe6weESBa/FAmp8fp20Xua48yFFpOsmihbwHSG7sG5H5jI44E2ZykVzDbJJVBn6xKLFVyk9Geo91T5TyTe0O2RUg3TpOMLt4p5k+jLL4+bRgQwpPluYoiZfq1IKyiq6+KLXfl4fvCx6FaMlFO8ToREEvI0ckhlng16ri5dw+p5mL9iHFsKvbY5b1y2UQ6KqYJX2HZFNtdZXh/OE2YP6glEoZZtkjeTII=\r\n------WebKitFormBoundary9iEf8O2s10pedw0Z--\r\n",
+    "headers": {
+      "sec-ch-ua-platform": "\"macOS\"",
+      "referer": "https://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html",
+      "accept-language": "en-US",
+      "sec-ch-ua": "\"Chromium\";v=\"147\", \"Not.A/Brand\";v=\"8\"",
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+      "accept": "application/json, text/plain, */*",
+      "content-type": "multipart/form-data; boundary=----WebKitFormBoundary9iEf8O2s10pedw0Z"
+    }
+  },
+  {
+    "url": "https://test-staging.lotuslms.com/0JfVVCXNULHyYv3VosWK9vrHoHNx8TgU6403x9y5mDavEEMxexa-o__2jJukiHuFtyAqjTANY7_5jDKCRAFuAE5jaf5aT_Fle4Bj0ZuV8zs",
+    "method": "POST",
+    "postData": "{\"DOMIdentifiers\":{\"rulesType\":2,\"url\":\"https://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html\",\"lang\":\"en\",\"ids\":[],\"classes\":[\"question-panel--incorrect\",\"question-header-correct-icon\",\"ve-close-outline\",\"m-t-30\",\"font-size-16\",\"question-feedback\",\"text-bold\"]}}",
+    "headers": {
+      "gt": "application/json; charset=UTF-8",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "referer": "https://test-staging.lotuslms.com/learn/course/learn/57280224/57276284-57276284/57276284-57276285-1/mo-phong.html",
+      "accept-language": "en-US",
+      "sec-ch-ua": "\"Chromium\";v=\"147\", \"Not.A/Brand\";v=\"8\"",
+      "sec-ch-ua-mobile": "?0",
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.4 Safari/605.1.15",
+      "content-type": "text/plain;charset=UTF-8"
+    }
+  }
+]

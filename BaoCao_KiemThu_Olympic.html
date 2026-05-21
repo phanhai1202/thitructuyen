@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Kiểm thử - olympictuoitho.vn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1890ff;
+            --success: #52c41a;
+            --error: #ff4d4f;
+            --warning: #faad14;
+            --bg: #f0f2f5;
+            --card-bg: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            color: #003a8c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #595959;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            font-size: 1.4rem;
+            color: #003a8c;
+            border-bottom: 2px solid #e6f7ff;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-group {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .stat {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #8c8c8c;
+        }
+
+        .test-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .test-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-right: 15px;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .status-pass { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+        .status-fail { background: #fff1f0; color: #ff4d4f; border: 1px solid #ffa39e; }
+        .status-manual { background: #e6f7ff; color: #1890ff; border: 1px solid #91d5ff; }
+
+        .test-name {
+            font-weight: 500;
+            flex-grow: 1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #8c8c8c;
+            font-size: 0.9rem;
+        }
+
+        .ux-issue {
+            background: #fffbe6;
+            border-left: 4px solid #faad14;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Báo cáo Kiểm thử Tự động</h1>
+            <p class="subtitle">Dự án: Đăng ký olympictuoitho.vn | Ngày: 10/04/2026</p>
+        </header>
+
+        <section class="grid">
+            <div class="card">
+                <h2>Tổng quan kết quả</h2>
+                <div class="stat-group">
+                    <div class="stat">
+                        <span class="stat-value" style="color: var(--primary);">4</span>
+                        <span class="stat-label">Tổng Case</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" style="color: var(--success);">3</span>
+                        <span class="stat-label">Thành công</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" style="color: var(--error);">1</span>
+                        <span class="stat-label">Cảnh báo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Môi trường kiểm thử</h2>
+                <p><strong>Trình duyệt:</strong> Chromium (Headless), Firefox, Webkit</p>
+                <p><strong>Hệ điều hành:</strong> Windows (Node.js/Playwright)</p>
+                <p><strong>Đối tượng:</strong> Màn hình Đăng ký tài khoản</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Chi tiết Test Cases</h2>
+            <ul class="test-list">
+                <li class="test-item">
+                    <span class="status-badge status-pass">Pass</span>
+                    <span class="test-name">1. Kiểm tra các trường bắt buộc (Mandatory Fields)</span>
+                </li>
+                <li class="test-item">
+                    <span class="status-badge status-pass">Pass</span>
+                    <span class="test-name">2. Kiểm tra định dạng Email không hợp lệ</span>
+                </li>
+                <li class="test-item">
+                    <span class="status-badge status-pass">Pass</span>
+                    <span class="test-name">3. Kiểm tra xác nhận mật khẩu không khớp</span>
+                </li>
+                <li class="test-item">
+                    <span class="status-badge status-manual">OTP Wait</span>
+                    <span class="test-name">4. Luồng đăng ký đầy đủ (Happy Flow) - Đã điền xong 100% dữ liệu</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card" style="margin-top: 30px;">
+            <h2>Đánh giá UI/UX & Khuyến nghị</h2>
+            <p><strong>Giao diện Desktop:</strong> Hoàn thành tốt, các bộ chọn của Ant Design hoạt động ổn định.</p>
+            <div class="ux-issue">
+                <strong>Cảnh báo UX Mobile:</strong> Header bị chồng chéo (overlapping) trên kích thước màn hình nhỏ. Hệ thống menu không được thu gọn, gây khó khăn cho việc sử dụng trên điện thoại.
+            </div>
+            <p style="margin-top: 15px;"><strong>Đề xuất kỹ thuật:</strong> Cần sử dụng Hamburger menu cho di động và tối ưu hóa các thông báo lỗi để đồng nhất về mặt ngữ nghĩa (Semantics).</p>
+        </section>
+
+        <div class="footer">
+            Báo cáo được tạo tự động bởi Antigravity AI Assistant
+        </div>
+    </div>
+</body>
+</html>

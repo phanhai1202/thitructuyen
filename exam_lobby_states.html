@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Entry - All States</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3f4f6;
+            --surface: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --accent: #10b981; /* Emerald green */
+            --ring: rgba(16, 185, 129, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* --- STATE CONTROLS --- */
+        .controls {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 0.5rem;
+            border-radius: 100px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 10px 15px -3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+        .controls button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .controls button.active {
+            background: var(--text-primary);
+            color: white;
+        }
+        .controls button:hover:not(.active) {
+            background: #f3f4f6;
+        }
+
+        /* --- MAIN CARD --- */
+        .card {
+            background: var(--surface);
+            max-width: 650px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 3.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            border: 1px solid var(--border);
+            text-align: center;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--bg);
+            color: #4b5563;
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .meta-item svg {
+            color: #9ca3af;
+        }
+
+        .timer-section {
+            margin-bottom: 3.5rem;
+            transition: all 0.3s;
+        }
+
+        .timer-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .countdown {
+            font-size: 6rem;
+            font-weight: 800;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.05em;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        
+        /* Countdown Colors */
+        .countdown.green { color: var(--accent); text-shadow: 0 10px 30px var(--ring); }
+        .countdown.red { color: #ef4444; text-shadow: 0 10px 30px rgba(239, 68, 68, 0.2); }
+        .countdown.grey { color: #9ca3af; text-shadow: none; font-size: 4rem; margin-top: 1rem; }
+
+        /* --- ACTION STYLES --- */
+        #action-area {
+            min-height: 60px;
+        }
+
+        /* 1. Waiting Box */
+        .status-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #d97706;
+            padding: 1.25rem 2rem;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            animation: fadeIn 0.3s;
+        }
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(217, 119, 6, 0.3);
+            border-top-color: #d97706;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 2. Enter Exam Button */
+        .btn-enter {
+            width: 100%;
+            padding: 1.25rem 2rem;
+            border-radius: 16px;
+            background: var(--accent);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            animation: fadeIn 0.3s;
+        }
+        .btn-enter.pulse {
+            animation: pulse-green 2s infinite;
+        }
+        .btn-enter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(16, 185, 129, 0.5);
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 3. Late Warning */
+        .late-warning {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            animation: fadeIn 0.3s;
+        }
+
+        /* --- RULES SECTION --- */
+        .rules-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px dashed var(--border);
+            text-align: left;
+            animation: fadeIn 0.5s;
+        }
+
+        .rules-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rules-title svg {
+            color: #d97706; /* Warning amber color */
+        }
+
+        .rules-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .rules-list li {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .rules-list li svg {
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Controls for Presentation -->
+    <div class="controls">
+        <button id="btn-waiting" class="active" onclick="setState('waiting')">1. Chưa đến giờ (Waiting)</button>
+        <button id="btn-ready" onclick="setState('ready')">2. Đúng giờ thi (Ready)</button>
+        <button id="btn-late" onclick="setState('late')">3. Vào muộn (Late Entry)</button>
+    </div>
+
+    <!-- Main Exam Card -->
+    <div class="card">
+        <div class="badge">Ca thi 1</div>
+        <h1>Test Contest</h1>
+        
+        <div class="meta-info">
+            <div class="meta-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                10 Minutes
+            </div>
+            <div class="meta-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                10 Questions
+            </div>
+            <div class="meta-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                Pass: 8/10
+            </div>
+        </div>
+
+        <div class="timer-section" id="timer-section">
+            <div class="timer-label" id="timer-label">Thời gian còn lại để bắt đầu ca thi</div>
+            <div class="countdown green" id="countdown">08:47</div>
+        </div>
+
+        <div id="action-area">
+            <div class="status-box">
+                <div class="spinner"></div>
+                Please wait until exam ready...
+            </div>
+        </div>
+
+        <!-- Exam Rules -->
+        <div class="rules-section">
+            <div class="rules-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Quy chế thi cần lưu ý
+            </div>
+            <ul class="rules-list">
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Không thoát chế độ toàn màn hình (Fullscreen) khi đang làm bài</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Tuyệt đối không bấm các phím ESC, F5, F11</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Tạm thời tắt các phần mềm diệt Virus để tránh xung đột hệ thống</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Không bật các ứng dụng tải nền (download) hoặc phần mềm ghi hình</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function setState(state) {
+            // Update buttons
+            document.querySelectorAll('.controls button').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + state).classList.add('active');
+
+            // Elements
+            const timerLabel = document.getElementById('timer-label');
+            const countdown = document.getElementById('countdown');
+            const actionArea = document.getElementById('action-area');
+
+            if (state === 'waiting') {
+                timerLabel.textContent = 'Thời gian còn lại để bắt đầu ca thi';
+                countdown.style.display = '';
+                countdown.textContent = '08:47';
+                countdown.className = 'countdown green'; 
+                actionArea.innerHTML = `
+                    <div class="status-box">
+                        <div class="spinner"></div>
+                        Vui lòng chờ tới giờ thi...
+                    </div>
+                `;
+            } 
+            else if (state === 'ready') {
+                timerLabel.textContent = 'Đã đến giờ thi. Chúc bạn thi tốt!';
+                countdown.style.display = 'none';
+                actionArea.innerHTML = `
+                    <button class="btn-enter pulse">
+                        Vào thi ngay
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                `;
+            } 
+            else if (state === 'late') {
+                timerLabel.textContent = 'Thời gian vào thi muộn còn lại';
+                countdown.style.display = '';
+                countdown.textContent = '04:12';
+                countdown.className = 'countdown red'; 
+                actionArea.innerHTML = `
+                    <div class="late-warning">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        Ca thi đã bắt đầu. Bạn đang vào muộn, thời gian làm bài của bạn có thể bị trừ bớt!
+                    </div>
+                    <button class="btn-enter">
+                        Vào thi ngay lập tức
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                `;
+            }
+        }
+        
+        // Initialize Default State text to VN
+        setState('waiting');
+    </script>
+</body>
+</html>
